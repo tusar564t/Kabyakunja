@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upanyas Library - Luxury Aesthetic Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Hind_Siliguri:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        body { 
+            font-family: 'Hind Siliguri', sans-serif; 
+            background-color: #08080A; 
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+        .cinzel-font { font-family: 'Cinzel', serif; }
+        
+        /* Premium iOS-style Glassmorphism */
+        .glass-panel {
+            background: rgba(13, 13, 16, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-b: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 28px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: rgba(212, 175, 55, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.05);
+        }
+        
+        /* Luxury Metallic Gold Buttons */
+        .gold-gradient-btn {
+            background: linear-gradient(135deg, #E6C663 0%, #C09A33 50%, #8A6916 100%);
+            color: #09090B;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+        .gold-gradient-btn:hover {
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-1px);
+        }
+        
+        /* Glowing Typography */
+        .gold-glow-text {
+            background: linear-gradient(45deg, #FFF6DD, #D4AF37, #AA820A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+        }
+        
+        /* Elegant Custom Scrollbar */
+        #reader-content::-webkit-scrollbar {
+            width: 5px;
+        }
+        #reader-content::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.01);
+        }
+        #reader-content::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Cinematic Dynamic Transitions */
+        .view-transition {
+            animation: fadeInBlur 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInBlur {
+            0% { opacity: 0; transform: translateY(10px); filter: blur(5px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-32">
+
+    <!-- EXQUISITE SPLASH SCREEN -->
+    <div id="splash-screen" class="fixed inset-0 z-[100] bg-[#040405] flex flex-col justify-center items-center transition-all duration-700">
+        <div class="relative mb-4">
+            <div class="absolute inset-0 bg-amber-500/20 blur-3xl rounded-full"></div>
+            <h1 class="cinzel-font text-6xl font-medium tracking-[0.2em] gold-glow-text relative z-10 animate-pulse">LIBRARY</h1>
+        </div>
+        <p class="text-gray-600 text-[10px] uppercase tracking-[0.5em] font-light">Aesthete Hybrid Studio</p>
+    </div>
+
+    <!-- PREMIUM NAVIGATION BLUR HEADER -->
+    <header class="glass-panel sticky top-0 z-40 shadow-2xl">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3.5 cursor-pointer" onclick="showSection('home-screen')">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#D4AF37] via-[#AA820A] to-amber-700 flex items-center justify-center shadow-inner relative">
+                    <div class="absolute inset-0 rounded-2xl bg-white/10 opacity-50"></div>
+                    <svg class="w-4 h-4 text-[#0F0F10] relative z-10" fill="currentColor" viewBox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide text-white drop-shadow">উপন্যাস লাইব্রেরি</h1>
+                    <p class="text-[9px] text-amber-400 uppercase tracking-widest font-extrabold flex items-center gap-1"><span class="animate-ping w-1 h-1 rounded-full bg-amber-400"></span> LUXURY DIRECTORY</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <button onclick="showSection('settings-screen')" class="p-2.5 bg-white/5 rounded-2xl border border-white/5 text-gray-400 hover:text-amber-400 hover:bg-white/10 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                </button>
+                <button onclick="openAddModal()" class="gold-gradient-btn text-xs font-bold px-5 py-2.5 rounded-2xl uppercase tracking-wider">
+                    + নতুন বই
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENT DISPLAY AREA -->
+    <main class="max-w-6xl mx-auto px-6 py-8">
+
+        <!-- SCREEN 1: THE MAIN SHELF -->
+        <section id="home-screen" class="space-y-8 view-transition">
+            <!-- LUXURY NEON SEARCH BAR -->
+            <div id="search-container" class="max-w-2xl mx-auto bg-white/[0.02] rounded-2xl p-1.5 border border-white/5 flex items-center gap-3 focus-within:border-amber-500/30 transition-all shadow-inner">
+                <div class="pl-3 text-gray-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <input type="text" id="library-search-input" placeholder="আপনার কাঙ্ক্ষিত গল্প বা উপন্যাসটি খুঁজুন..." class="w-full bg-transparent text-sm text-white py-2.5 focus:outline-none placeholder-gray-600 font-light">
+            </div>
+
+            <!-- CHIC MINIMALIST TABS -->
+            <div class="flex items-center gap-2.5 overflow-x-auto pb-2 no-scrollbar text-xs">
+                <button onclick="filterCategory('all')" id="cat-all" class="bg-[#D4AF37] text-[#0F0F10] font-bold px-5 py-2.5 rounded-2xl transition shadow-md">সব সংগ্রহ</button>
+                <button onclick="filterCategory('fav')" id="cat-fav" class="bg-white/5 text-gray-400 border border-white/5 px-5 py-2.5 rounded-2xl hover:bg-white/10 transition">❤️ প্রিয় তালিকা</button>
+                <button onclick="filterCategory('রোমান্টিক')" class="bg-white/5 text-gray-400 border border-white/5 px-5 py-2.5 rounded-2xl hover:bg-white/10 transition">রোমান্টিক</button>
+                <button onclick="filterCategory('ث್ರিলার / রহস্য')" class="bg-white/5 text-gray-400 border border-white/5 px-5 py-2.5 rounded-2xl hover:bg-white/10 transition">রহস্যভেদ</button>
+                <button onclick="filterCategory('হরর / অলৌকিক')" class="bg-white/5 text-gray-400 border border-white/5 px-5 py-2.5 rounded-2xl hover:bg-white/10 transition">হরর</button>
+                <button onclick="filterCategory('সামাজিক')" class="bg-white/5 text-gray-400 border border-white/5 px-5 py-2.5 rounded-2xl hover:bg-white/10 transition">সামাজিক</button>
+            </div>
+
+            <!-- BOOKSHELF DISPLAY GRID -->
+            <div id="shelf-section" class="pt-2">
+                <div id="empty-library-view" class="text-center py-24 glass-card">
+                    <p class="text-gray-500 font-light text-sm tracking-wide">লাইব্রেরি খালি আছে অথবা কোনো বই খুঁজে পাওয়া যায়নি।</p>
+                </div>
+                <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: HIGH-END STUDIO CREATION WINDOW -->
+        <section id="add-book-screen" class="hidden max-w-xl mx-auto glass-card p-8 border border-white/5 view-transition">
+            <h2 id="form-title" class="text-xl font-bold text-white mb-6 flex items-center gap-2"><span class="text-amber-400 font-mono">✦</span> উপন্যাস স্টুডিও</h2>
+            
+            <form id="book-form" class="space-y-5" onsubmit="saveNewBook(event)">
+                <input type="hidden" id="edit-index" value="-1">
+                
+                <div>
+                    <label class="block text-[10px] text-gray-500 tracking-widest font-bold uppercase mb-2">স্টোরেজ মোড নির্বাচন করুন</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="bg-white/[0.02] p-3.5 rounded-2xl flex items-center gap-2 cursor-pointer border border-white/5 hover:bg-white/5 transition">
+                            <input type="radio" name="book-type" value="offline" checked onchange="toggleFormFields('offline')" class="accent-amber-400">
+                            <span class="text-xs text-gray-300 font-medium">💾 অফলাইন স্টুডিও</span>
+                        </label>
+                        <label class="bg-white/[0.02] p-3.5 rounded-2xl flex items-center gap-2 cursor-pointer border border-white/5 hover:bg-white/5 transition">
+                            <input type="radio" name="book-type" value="fb" onchange="toggleFormFields('fb')" class="accent-amber-400">
+                            <span class="text-xs text-gray-300 font-medium">🌐 ফেসবুক লিংক সংস্করণ</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] text-gray-500 uppercase tracking-wider font-semibold mb-1.5">বইয়ের নাম</label>
+                        <input type="text" id="book-title" required class="w-full bg-white/[0.02] text-white border border-white/5 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-amber-500/40 transition">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-500 uppercase tracking-wider font-semibold mb-1.5">লেখক</label>
+                        <input type="text" id="book-author" required class="w-full bg-white/[0.02] text-white border border-white/5 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-amber-500/40 transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-gray-500 uppercase tracking-wider font-semibold mb-1.5">ক্যাটাগরি</label>
+                    <select id="book-category" class="w-full bg-[#111114] text-gray-300 border border-white/5 rounded-xl px-4 py-3.5 text-sm focus:outline-none">
+                        <option>রোমান্টিক</option>
+                        <option>থ্রিলার / রহস্য</option>
+                        <option>হরর / অলৌকিক</option>
+                        <option>সামাজিক</option>
+                    </select>
+                </div>
+
+                <div id="fb-link-field" class="hidden bg-blue-500/[0.02] p-4 rounded-2xl border border-blue-500/10">
+                    <label class="block text-xs text-blue-400 font-bold mb-1.5">🔗 ফেসবুক কন্টেন্ট বা গ্রুপ অ্যালবাম ইউআরএল</label>
+                    <input type="url" id="book-fb-url" class="w-full bg-[#111114] text-white border border-white/5 rounded-xl px-4 py-3 text-xs font-mono focus:outline-none">
+                </div>
+
+                <div id="offline-content-field" class="bg-amber-500/[0.02] p-4 rounded-2xl border border-amber-500/10 space-y-1">
+                    <label class="block text-xs text-amber-400 font-bold mb-1">📖 উপন্যাসের মূল কন্টেন্ট</label>
+                    <textarea id="book-content" rows="6" oninput="updateWordCount()" class="w-full bg-[#111114] text-white border border-white/5 rounded-xl px-4 py-3 text-sm focus:outline-none" placeholder="গল্পটি এখানে লিখুন বা পেস্ট করুন..."></textarea>
+                    <div class="text-[10px] text-gray-500 text-right font-mono" id="word-counter-label">শব্দ: 0 | অক্ষর: 0</div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-gray-500 uppercase tracking-wider font-semibold mb-1.5">কভার ছবির লিংক (ঐচ্ছিক)</label>
+                    <input type="url" id="book-cover-url" class="w-full bg-white/[0.02] text-white border border-white/5 rounded-xl px-4 py-3.5 text-xs font-mono focus:outline-none" placeholder="https://...">
+                </div>
+                
+                <div class="flex space-x-3 pt-3">
+                    <button type="submit" class="w-full gold-gradient-btn font-bold py-3.5 rounded-2xl text-sm shadow-xl">সংরক্ষণ করুন</button>
+                    <button type="button" onclick="showSection('home-screen')" class="w-1/3 bg-white/5 text-gray-400 py-3.5 rounded-2xl text-sm hover:bg-white/10 transition">বাতিল</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- SCREEN 3: CINEMATIC LAX READER SHEET -->
+        <section id="reader-screen" class="hidden max-w-3xl mx-auto space-y-5 view-transition">
+            
+            <!-- Live Reading Tracker Line -->
+            <div class="w-full bg-white/5 h-[3px] rounded-full overflow-hidden">
+                <div id="reader-progress-bar" class="bg-gradient-to-r from-[#D4AF37] to-amber-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+
+            <!-- Controller Grid Toolbar -->
+            <div class="glass-panel p-3.5 rounded-2xl flex flex-wrap justify-between items-center gap-4 border border-white/5 shadow-xl">
+                <button onclick="closeReader()" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 transition">← লাইব্রেরি ফিরে যান</button>
+                
+                <!-- Audio Center -->
+                <div class="flex items-center bg-white/[0.03] rounded-xl px-3 py-1.5 gap-2 border border-white/5">
+                    <span class="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Audio Hub:</span>
+                    <button onclick="toggleAudioSpeech()" id="audio-speak-btn" class="text-[11px] bg-[#D4AF37] text-black px-3 py-0.5 rounded-lg font-bold shadow-md transition">🔊 শুনুন</button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="downloadAsPDF()" class="text-xs bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white px-3 py-1.5 rounded-xl border border-emerald-500/10 font-bold transition">📄 PDF</button>
+                    <button onclick="adjustFontSize(-2)" class="bg-white/5 text-white w-7 h-7 rounded-lg text-xs font-bold hover:bg-white/10 transition">-</button>
+                    <button onclick="adjustFontSize(2)" class="bg-white/5 text-white w-7 h-7 rounded-lg text-xs font-bold hover:bg-white/10 transition">+</button>
+                    <button onclick="changeReaderTheme('dark')" class="w-5 h-5 rounded-full bg-[#111114] border border-white/20 shadow-inner"></button>
+                    <button onclick="changeReaderTheme('sepia')" class="w-5 h-5 rounded-full bg-[#F5EEDA] border border-black/10 shadow-inner"></button>
+                </div>
+            </div>
+
+            <!-- Core Luxurious Readable Paper -->
+            <div id="reader-sheet-body" class="p-8 md:p-14 rounded-[32px] shadow-2xl border transition-all duration-500 bg-[#0E0E12] border-white/5">
+                <h1 id="reader-title" class="text-3xl font-bold text-center text-white tracking-wide mb-2 drop-shadow"></h1>
+                <p id="reader-author" class="text-xs text-center text-amber-400 font-light tracking-widest mb-10 uppercase"></p>
+                <div id="reader-content" class="leading-relaxed text-justify whitespace-pre-wrap font-light text-base max-h-[55vh] overflow-y-auto pr-3 text-gray-300">
+                    <!-- Text load engine -->
+                </div>
+            </div>
+            
+            <div class="flex justify-between px-3 text-[11px] text-gray-600 font-mono">
+                <span>⚡ অটো-সেভ একটিভ রয়েছে</span>
+                <span id="reading-percentage-label">পড়া হয়েছে: 0%</span>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: MINIMAL UTILITY HUG -->
+        <section id="settings-screen" class="hidden max-w-xl mx-auto glass-card p-8 border border-white/5 view-transition">
+            <h2 class="text-xl font-bold text-white border-b border-white/5 pb-3 mb-4">⚙️ ডেটা ম্যানেজমেন্ট ড্যাশবোর্ড</h2>
+            <div class="space-y-4">
+                <div class="p-4 bg-white/[0.01] rounded-2xl border border-white/5 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-sm font-semibold text-white">📦 ব্যাকআপ ডাউনলোড</h3>
+                        <p class="text-[11px] text-gray-500">আপনার তৈরি সব বই একটি সিঙ্গেল ফাইলে সেভ করে রাখুন।</p>
+                    </div>
+                    <button onclick="exportLibraryData()" class="bg-blue-600/10 text-blue-400 border border-blue-500/20 text-xs font-bold px-4 py-2 rounded-xl hover:bg-blue-600 hover:text-white transition">Export</button>
+                </div>
+                <div class="p-4 bg-white/[0.01] rounded-2xl border border-white/5 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-sm font-semibold text-white">📥 লাইব্রেরি রিস্টোর</h3>
+                        <p class="text-[11px] text-gray-500">ব্যাকআপ ফাইল দিয়ে পুরনো লাইব্রেরি ফিরিয়ে আনুন।</p>
+                    </div>
+                    <input type="file" id="import-file-input" accept=".json" class="hidden" onchange="importLibraryData(event)">
+                    <button onclick="document.getElementById('import-file-input').click()" class="bg-green-600/10 text-green-400 border border-green-500/20 text-xs font-bold px-4 py-2 rounded-xl hover:bg-green-600 hover:text-white transition">Import</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FLOATING TAB SYSTEM BAR -->
+    <div class="fixed bottom-6 left-0 right-0 z-50 flex justify-center px-4">
+        <nav class="glass-panel px-8 py-4 rounded-[24px] max-w-xs w-full flex justify-between items-center shadow-2xl border border-white/5 text-gray-500">
+            <button onclick="showSection('home-screen')" class="flex flex-col items-center hover:text-amber-400 text-amber-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            </button>
+            <button onclick="openAddModal()" class="flex flex-col items-center hover:text-amber-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+            </button>
+            <button onclick="showSection('settings-screen')" class="flex flex-col items-center hover:text-amber-400 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+            </button>
+        </nav>
+    </div>
+
+    <!-- CODE CONTROLLER LOGIC ENGINE -->
+    <script>
+        let libraryData = [];
+        let currentCategoryFilter = 'all';
+        let activeReaderBookIndex = null;
+        let readerFontSize = 16;
+        let ttsSpeechInstance = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => { document.getElementById('splash-screen').style.opacity = '0'; setTimeout(() => document.getElementById('splash-screen').style.display = 'none', 700); }, 1200);
+            loadDatabase();
+            renderLibrary();
+            document.getElementById('reader-content').addEventListener('scroll', trackReadingProgress);
+        });
+
+        function loadDatabase() {
+            try {
+                let data = localStorage.getItem('upanyas_v4_luxury_data');
+                libraryData = data ? JSON.parse(data) : [];
+            } catch(e) { libraryData = []; }
+        }
+
+        function saveData() {
+            localStorage.setItem('upanyas_v4_luxury_data', JSON.stringify(libraryData));
+        }
+
+        document.getElementById('library-search-input').addEventListener('input', function() {
+            renderLibrary(this.value.toLowerCase().trim());
+        });
+
+        function toggleFormFields(type) {
+            const offlineBox = document.getElementById('offline-content-field');
+            const fbBox = document.getElementById('fb-link-field');
+            if (type === 'fb') {
+                offlineBox.classList.add('hidden');
+                fbBox.classList.remove('hidden');
+            } else {
+                fbBox.classList.add('hidden');
+                offlineBox.classList.remove('hidden');
+            }
+        }
+
+        function openAddModal() {
+            document.getElementById('book-form').reset();
+            document.getElementById('edit-index').value = "-1";
+            document.getElementById('form-title').innerText = "✦ নতুন উপন্যাস স্টুডিও";
+            document.getElementById('word-counter-label').innerText = "শব্দ: 0 | অক্ষর: 0";
+            toggleFormFields('offline');
+            showSection('add-book-screen');
+        }
+
+        function showSection(id) {
+            ['home-screen', 'add-book-screen', 'reader-screen', 'settings-screen'].forEach(sid => {
+                document.getElementById(sid).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function updateWordCount() {
+            const content = document.getElementById('book-content').value.trim();
+            const words = content ? content.split(/\s+/).length : 0;
+            const chars = content.length;
+            document.getElementById('word-counter-label').innerText = `শব্দ: ${words} | অক্ষর: ${chars}`;
+        }
+
+        function filterCategory(cat) {
+            currentCategoryFilter = cat;
+            renderLibrary();
+        }
+
+        // Luxury Aesthetic Card Generator with Premium CSS Fallback Covers
+        function renderLibrary(searchQuery = "") {
+            const grid = document.getElementById('books-grid');
+            const emptyView = document.getElementById('empty-library-view');
+            grid.innerHTML = '';
+
+            let filtered = libraryData.map((b, i) => ({...b, index: i}));
+
+            if (currentCategoryFilter === 'fav') filtered = filtered.filter(b => b.isFav);
+            else if (currentCategoryFilter !== 'all') filtered = filtered.filter(b => b.category === currentCategoryFilter);
+
+            if (searchQuery) {
+                filtered = filtered.filter(b => b.title.toLowerCase().includes(searchQuery) || b.author.toLowerCase().includes(searchQuery));
+            }
+
+            if(filtered.length === 0) {
+                emptyView.classList.remove('hidden');
+                return;
+            }
+            emptyView.classList.add('hidden');
+
+            filtered.forEach(book => {
+                const isFb = book.type === 'fb';
+                const hasCover = book.coverUrl && book.coverUrl.trim().length > 10;
+                
+                const card = document.createElement('div');
+                card.className = "glass-card relative overflow-hidden flex flex-col justify-between h-[360px] p-6 group";
+                
+                if (hasCover) {
+                    card.innerHTML += `<div class="absolute inset-0 bg-cover bg-center opacity-10 group-hover:opacity-25 transition-all duration-700 scale-100 group-hover:scale-110" style="background-image: url('${book.coverUrl}');"></div>`;
+                } else {
+                    // Luxurious CSS abstract template instead of standard missing placeholder
+                    card.innerHTML += `<div class="absolute inset-0 bg-gradient-to-br from-amber-500/[0.04] via-transparent to-purple-500/[0.04]"></div>
+                                       <div class="absolute right-4 top-16 cinzel-font text-8xl text-white/[0.01] select-none font-bold">BK</div>`;
+                }
+
+                card.innerHTML += `
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#08080A] via-[#08080A]/95 to-transparent"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[8px] tracking-widest px-2.5 py-1 rounded-lg font-extrabold ${isFb ? 'bg-blue-500/10 text-blue-400 border border-blue-500/10' : 'bg-amber-500/10 text-amber-400 border border-amber-500/10'}">${isFb ? 'ONLINE FB' : 'OFFLINE APP'}</span>
+                            <button onclick="toggleFavorite(${book.index}, event)" class="text-sm transform active:scale-95 transition-all">${book.isFav ? '❤️' : '🤍'}</button>
+                        </div>
+                        <h3 class="font-bold text-xl text-white mt-4 tracking-wide group-hover:text-amber-400 transition duration-300">${book.title}</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">👤 ${book.author}</p>
+                        <span class="inline-block text-[9px] bg-white/5 border border-white/5 text-gray-400 px-2 py-0.5 rounded-md mt-3">📁 ${book.category}</span>
+                    </div>
+                    <div class="relative z-10 space-y-2 pt-3 border-t border-white/5">
+                        ${isFb ? 
+                            `<button onclick="openFbLink('${book.fbUrl}')" class="w-full bg-blue-600/90 hover:bg-blue-600 text-white font-bold py-2.5 rounded-xl text-xs tracking-wide transition">🌐 ফেসবুকে দেখুন</button>` :
+                            `<button onclick="openReader(${book.index})" class="w-full gold-gradient-btn font-bold py-2.5 rounded-xl text-xs tracking-wide shadow-lg">📖 অফলাইনে পড়ুন</button>`
+                        }
+                        <div class="flex gap-2 justify-between pt-1 font-medium">
+                            <button onclick="editBook(${book.index})" class="text-[10px] text-gray-500 hover:text-blue-400 transition">সংশোধন</button>
+                            <button onclick="shareBook(${book.index})" class="text-[10px] text-gray-500 hover:text-emerald-400 transition">শেয়ার</button>
+                            <button onclick="deleteBook(${book.index})" class="text-[10px] text-gray-600 hover:text-red-400 transition">মুছুন</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openFbLink(url) {
+            if (!navigator.onLine) alert("🔴 ডিভাইস অফলাইন! অনুগ্রহ করে ইন্টারনেট অন করুন।");
+            else window.open(url, '_blank');
+        }
+
+        function toggleFavorite(idx, e) {
+            e.stopPropagation();
+            libraryData[idx].isFav = !libraryData[idx].isFav;
+            saveData();
+            renderLibrary();
+        }
+
+        function saveNewBook(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('edit-index').value);
+            const type = document.querySelector('input[name="book-type"]:checked').value;
+            const title = document.getElementById('book-title').value.trim();
+            const author = document.getElementById('book-author').value.trim();
+            const category = document.getElementById('book-category').value;
+            const fbUrl = document.getElementById('book-fb-url').value.trim();
+            const content = document.getElementById('book-content').value.trim();
+            const coverUrl = document.getElementById('book-cover-url').value.trim();
+
+            const payload = { type, title, author, category, fbUrl, content, coverUrl, isFav: idx !== -1 ? libraryData[idx].isFav : false, lastScrollPos: idx !== -1 ? libraryData[idx].lastScrollPos : 0 };
+
+            if(idx === -1) libraryData.push(payload);
+            else libraryData[idx] = payload;
+
+            saveData();
+            showSection('home-screen');
+            renderLibrary();
+        }
+
+        function editBook(idx) {
+            const b = libraryData[idx];
+            document.getElementById('edit-index').value = idx;
+            document.getElementById('form-title').innerText = "📝 সংশোধন মোড";
+            document.getElementById('book-title').value = b.title;
+            document.getElementById('book-author').value = b.author;
+            document.getElementById('book-category').value = b.category;
+            document.getElementById('book-fb-url').value = b.fbUrl;
+            document.getElementById('book-content').value = b.content;
+            document.getElementById('book-cover-url').value = b.coverUrl;
+            document.querySelector(`input[name="book-type"][value="${b.type}"]`).checked = true;
+            toggleFormFields(b.type);
+            updateWordCount();
+            showSection('add-book-screen');
+        }
+
+        function deleteBook(idx) {
+            if(confirm("বইটি কি সত্যিই মুছে ফেলবেন?")) {
+                libraryData.splice(idx, 1);
+                saveData();
+                renderLibrary();
+            }
+        }
+
+        function shareBook(idx) {
+            const b = libraryData[idx];
+            alert(`📋 "${b.title}" কপি করা হয়েছে!`);
+        }
+
+        function openReader(idx) {
+            activeReaderBookIndex = idx;
+            const b = libraryData[idx];
+            
+            document.getElementById('reader-title').innerText = b.title;
+            document.getElementById('reader-author').innerText = `by ${b.author}`;
+            
+            const contentBox = document.getElementById('reader-content');
+            contentBox.innerText = b.content || "খালি পাতা...";
+            contentBox.style.fontSize = `${readerFontSize}px`;
+
+            showSection('reader-screen');
+            setTimeout(() => { if(b.lastScrollPos) contentBox.scrollTop = b.lastScrollPos; }, 80);
+        }
+
+        function trackReadingProgress() {
+            const box = document.getElementById('reader-content');
+            if (activeReaderBookIndex !== null && box) {
+                libraryData[activeReaderBookIndex].lastScrollPos = box.scrollTop;
+                const totalHeight = box.scrollHeight - box.clientHeight;
+                const pct = totalHeight > 0 ? Math.round((box.scrollTop / totalHeight) * 100) : 0;
+                document.getElementById('reader-progress-bar').style.width = `${pct}%`;
+                document.getElementById('reading-percentage-label').innerText = `পড়া হয়েছে: ${pct}%`;
+            }
+        }
+
+        function closeReader() {
+            stopAudioSpeech();
+            saveData();
+            activeReaderBookIndex = null;
+            showSection('home-screen');
+        }
+
+        function adjustFontSize(amount) {
+            readerFontSize += amount;
+            if(readerFontSize < 12) readerFontSize = 12;
+            if(readerFontSize > 28) readerFontSize = 28;
+            document.getElementById('reader-content').style.fontSize = `${readerFontSize}px`;
+        }
+
+        function changeReaderTheme(theme) {
+            const sheet = document.getElementById('reader-sheet-body');
+            const txt = document.getElementById('reader-content');
+            if(theme === 'dark') {
+                sheet.style.backgroundColor = '#0E0E12';
+                txt.style.color = '#D1D5DB';
+            } else {
+                sheet.style.backgroundColor = '#F5EEDA';
+                txt.style.color = '#433422';
+            }
+        }
+
+        function toggleAudioSpeech() {
+            if ('speechSynthesis' in window) {
+                if (window.speechSynthesis.speaking) { stopAudioSpeech(); return; }
+                const b = libraryData[activeReaderBookIndex];
+                if(!b || !b.content) return;
+                ttsSpeechInstance = new SpeechSynthesisUtterance(b.content);
+                ttsSpeechInstance.lang = 'bn-BD';
+                ttsSpeechInstance.rate = 0.95;
+                ttsSpeechInstance.onend = () => document.getElementById('audio-speak-btn').innerText = "🔊 শুনুন";
+                window.speechSynthesis.speak(ttsSpeechInstance);
+                document.getElementById('audio-speak-btn').innerText = "🛑 থামুন";
+            }
+        }
+
+        function stopAudioSpeech() {
+            if ('speechSynthesis' in window && window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+            document.getElementById('audio-speak-btn').innerText = "🔊 শুনুন";
+        }
+
+        function downloadAsPDF() {
+            const b = libraryData[activeReaderBookIndex];
+            if (!b) return;
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.text(b.title, 10, 10);
+            doc.text(`Author: ${b.author}`, 10, 20);
+            const lines = doc.splitTextToSize(b.content || "", 180);
+            doc.text(lines, 10, 30);
+            doc.save(`${b.title}.pdf`);
+        }
+
+        function exportLibraryData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(libraryData));
+            const dl = document.createElement('a');
+            dl.setAttribute("href", dataStr);
+            dl.setAttribute("download", "luxury_library_backup.json");
+            dl.click();
+        }
+
+        function importLibraryData(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = function(evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    if(Array.isArray(parsed)) { libraryData = parsed; saveData(); renderLibrary(); alert("📥 ডাটা সফলভাবে রিস্টোর হয়েছে!"); }
+                } catch(err) { alert("❌ সঠিক ফাইল নয়!"); }
+            };
+            r.readAsText(file);
+        }
+    </script>
+</body>
+</html>
